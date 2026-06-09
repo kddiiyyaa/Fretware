@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build the Riff — Fretware</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+  <span class="nav-logo">Fretware</span>
+  <button class="back-btn" onclick="window.location.href='genres.html'">
+    Explore Genres
+  </button>
+</nav>
+
+<div class="ticker-bar">
+    <div class="ticker-track">
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Learn</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>More</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>About</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Guitar</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Sound</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Evolution</span><span class="dot">☆</span>
+    </div>
+  </div>
+
+<div class="game-wrap">
+ 
+  <!-- Header -->
+  <div class="game-header">
+    <h1 class="game-title">Build<br>The <span>Riff</span></h1>
+    <p class="game-desc">
+      Every genre has a recipe. Pick 3 ingredients, hit Play — 
+      and discover which genre you just invented. 
+      Can you build all 5?
+    </p>
+  </div>
+ 
+  <!-- Score -->
+  <div class="score-wrap">
+    <span class="score-label">Genres Discovered</span>
+    <span class="score-val" id="scoreVal">0 / 5</span>
+    <div class="waveform" id="waveform">
+      <div class="w-bar" style="animation-delay:0s"></div>
+      <div class="w-bar" style="animation-delay:0.1s"></div>
+      <div class="w-bar" style="animation-delay:0.2s"></div>
+      <div class="w-bar" style="animation-delay:0.05s"></div>
+      <div class="w-bar" style="animation-delay:0.15s"></div>
+      <div class="w-bar" style="animation-delay:0.25s"></div>
+      <div class="w-bar" style="animation-delay:0.08s"></div>
+      <div class="w-bar" style="animation-delay:0.18s"></div>
+    </div>
+  </div>
+ 
+  <!-- How to play -->
+  <div class="how-to">
+    <p>
+      <strong>How to play:</strong> Click up to 3 blocks from the left panel to select them. 
+      They snap into your riff slots. Hit <strong>▶ Play Your Riff</strong> to hear the sound 
+      and discover which genre you built. Try every combination!
+    </p>
+  </div>
+ 
+  <!-- Game body -->
+  <div class="game-body" id="gameBody">
+ 
+    <!-- LEFT: Available blocks -->
+    <div class="blocks-panel">
+      <span class="section-label">01 — Pick Your Ingredients</span>
+      <div class="blocks-grid" id="blocksGrid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+ 
+    <!-- RIGHT: Builder -->
+    <div class="builder-panel">
+      <div class="slots-wrap">
+        <span class="section-label">02 — Your Riff Slots</span>
+        <div class="slots-row" id="slotsRow">
+          <div class="slot" id="slot-0" onclick="handleSlotClick(0)">
+            <span class="slot-num">SLOT 01</span>
+            <span class="slot-empty-hint">Click a block</span>
+            <div class="slot-content">
+              <span class="slot-icon"></span>
+              <span class="slot-label"></span>
+            </div>
+            <button class="slot-remove" onclick="removeSlot(event,0)">✕</button>
+          </div>
+          <div class="slot" id="slot-1" onclick="handleSlotClick(1)">
+            <span class="slot-num">SLOT 02</span>
+            <span class="slot-empty-hint">Click a block</span>
+            <div class="slot-content">
+              <span class="slot-icon"></span>
+              <span class="slot-label"></span>
+            </div>
+            <button class="slot-remove" onclick="removeSlot(event,1)">✕</button>
+          </div>
+          <div class="slot" id="slot-2" onclick="handleSlotClick(2)">
+            <span class="slot-num">SLOT 03</span>
+            <span class="slot-empty-hint">Click a block</span>
+            <div class="slot-content">
+              <span class="slot-icon"></span>
+              <span class="slot-label"></span>
+            </div>
+            <button class="slot-remove" onclick="removeSlot(event,2)">✕</button>
+          </div>
+        </div>
+      </div>
+ 
+      <button class="play-btn" id="playBtn" onclick="playRiff()" disabled>
+        <span>▶ &nbsp;Play Your Riff</span>
+      </button>
+      <button class="clear-btn" onclick="clearAll()">✕ Clear All</button>
+    </div>
+ 
+    <!-- Result (full width) -->
+    <div id="result-panel">
+      <div class="result-card" id="resultCard">
+        <div class="result-bg" id="resultBg"></div>
+        <div class="result-inner">
+          <span class="result-genre-label" id="resultLabel">You built →</span>
+          <div class="result-genre-name" id="resultName">—</div>
+          <span class="result-era" id="resultEra"></span>
+          <div class="result-body">
+            <p class="result-explain" id="resultExplain"></p>
+            <div class="result-facts">
+              <span class="result-facts-title">What you hear →</span>
+              <ul class="fact-list" id="resultFacts"></ul>
+            </div>
+          </div>
+          <div class="result-cta">
+            <button class="explore-btn" id="exploreBtn">Explore this genre →</button>
+            <button class="try-again-btn" onclick="clearAll()">Try another combination</button>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+  </div><!-- /game-body -->
+</div><!-- /game-wrap -->
+ 
+<script src="main.js"></script>
+</body>

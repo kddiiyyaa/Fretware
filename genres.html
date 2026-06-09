@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fretware</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="ticker-bar">
+    <div class="ticker-track">
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Learn</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>More</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>About</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Guitar</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Sound</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Evolution</span><span class="dot">☆</span>
+    </div>
+  </div>
+
+<nav>
+  <span class="nav-logo">Fretware</span>
+  <button class="btn" onclick="window.location.href='blues.html'">
+    Blues
+</button>
+<button class="btn" onclick="window.location.href='jazz.html'">
+    Jazz
+</button>
+<button class="btn" onclick="window.location.href='rock.html'">
+    Rock
+</button>
+  <button class="btn" onclick="window.location.href='metal.html'">
+    Metal
+  </button>
+  <button class="btn" onclick="window.location.href='indie.html'">
+    Indie
+  </button>
+  <button class="back-btn" onclick="window.location.href='index.html'">
+    Game
+  </button>
+</nav>
+
+<section class="product-block">
+    <div class="product-left">
+      <p class="stars">★★★★★</p>
+      <h2 class="product-title">ABOUT US</h2>
+      <p class="product-desc">
+        Fretware is an interactive website that explores the evolution of music genres through the perspective of guitar. The purpose of the application is to help users understand how different genres developed historically and how they influenced guitar techniques, sound, and musical expression.
+      </p>
+    </div>
+    <div class="product-right">
+      <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:2rem 0;">
+        <img
+          src="images/guitar1.jpeg"
+          alt="guitar1"
+          style="width:100%;max-width:1000px;border-radius:4px;display:block;box-shadow:8px 8px 0 #000;"
+          onerror="this.style.display='none';"
+        />
+      </div>
+    </div>
+  </section>
+ 
+  <div class="ticker-bar ticker-red">
+    <div class="ticker-track ticker-reverse">
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+    </div>
+  </div>
+
+    <!-- BIG QUOTE BLOCK -->
+  <section class="quote-block">
+    <span class="float-tag tag-tl">Fret</span>
+    <span class="float-tag tag-tr">Ware</span>
+    <span class="float-tag tag-bl">Astana</span>
+    <span class="float-tag tag-br">Based</span>
+    <h2 class="quote-headline">
+      As long as you’re excited about what you’re playing,<br>
+      and as long as it comes from your heart,<br>
+      it’s going to be great.<br>
+      -<br>
+      John Frusciante
+    </h2>
+  </section>
+
+<section id="map-section">
+
+    <div id="genre-map">
+
+        <!-- SVG connections -->
+        <svg id="connections-svg"
+             xmlns="http://www.w3.org/2000/svg">
+        </svg>
+
+        <!-- Dots are injected by JS -->
+
+    </div>
+
+</section>
+
+<script src="genres.js"></script>
+
+
+<div class="ticker-bar ticker-red">
+    <div class="ticker-track ticker-reverse">
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+      <span>Fretware</span><span class="dot">☆</span>
+      <span>Explore</span><span class="dot">☆</span>
+    </div>
+  </div>
+
+<section class="quote-block">
+
+    <!-- Left side -->
+    <div class="product-left">
+      <h1>GUITAR SCALES & ROOTS</h1>
+        <table id="fboard"></table>
+
+        <select id="scaleSelect" onchange="applyHighlight()">
+            <option value="">No scale</option>
+            <option value="pentatonic_e">E minor pentatonic</option>
+            <option value="major_g">G major</option>
+            <option value="blues_a">A blues</option>
+        </select>
+
+        <select id="rootSelect" onchange="applyHighlight()">
+            <option value="">No root</option>
+            <option value="E">E</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+        </select>
+    </div>
+
+    <!-- Right side -->
+    <div class="product-right">
+
+        <img src="images/guitars.jpeg" alt="Guitar" class="guitar-img">
+
+        <a href="https://www.youtube.com/watch?v=uHtm5B0fWEc"
+           class="back1-btn">
+            What is a scale?
+        </a>
+
+        <a href="https://playguitar.com/guitar-root-notes-explained/"
+           class="back1-btn">
+            What is a root?
+        </a>
+
+    </div>
+
+</section>
+
+
+<script>
+  const STRINGS = [
+  { name: 'e (1st)', open: 'E' },
+  { name: 'B (2nd)', open: 'B' },
+  { name: 'G (3rd)', open: 'G' },
+  { name: 'D (4th)', open: 'D' },
+  { name: 'A (5th)', open: 'A' },
+  { name: 'E (6th)', open: 'E' },
+];
+
+const CHROMATIC = ['E','F','F#','G','G#','A','A#','B','C','C#','D','D#'];
+const ENHARMONIC = { 'F#':'Gb','G#':'Ab','A#':'Bb','C#':'Db','D#':'Eb' };
+const FRETS = 12;
+
+const SCALES = {
+  pentatonic_e: ['E','G','A','B','D'],
+  major_g:      ['G','A','B','C','D','E','F#'],
+  blues_a:      ['A','C','D','D#','E','G'],
+};
+
+function noteAt(openNote, fret) {
+  const idx = CHROMATIC.indexOf(openNote);
+  return CHROMATIC[(idx + fret) % 12];
+}
+
+function displayNote(n) {
+  return ENHARMONIC[n] ? n + '/' + ENHARMONIC[n] : n;
+}
+
+function isSharp(n) { return n.includes('#'); }
+
+function buildBoard() {
+  const table = document.getElementById('fboard');
+  table.innerHTML = '';
+
+  // Header row
+  const headRow = document.createElement('tr');
+  headRow.innerHTML = '<th>Frets</th><th>Open</th>';
+  for (let f = 1; f <= FRETS; f++) {
+    headRow.innerHTML += `<th>${f}</th>`;
+  }
+  table.appendChild(headRow);
+
+  // String rows
+  STRINGS.forEach(str => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${str.name}</td>`;
+
+    // Open string note
+    const openNote = str.open;
+    tr.innerHTML += `
+      <td>
+        <div class="note-dot note-open" data-note="${openNote}" onclick="handleClick(this,'${openNote}')">
+          ${openNote}
+        </div>
+      </td>`;
+
+    // Fret notes
+    for (let f = 1; f <= FRETS; f++) {
+      const note = noteAt(openNote, f);
+      const cls = isSharp(note) ? 'note-sharp' : 'note-nat';
+      tr.innerHTML += `
+        <td>
+          <div class="note-dot ${cls}" data-note="${note}" onclick="handleClick(this,'${note}')">
+            ${displayNote(note)}
+          </div>
+        </td>`;
+    }
+    table.appendChild(tr);
+  });
+
+  addMarkerRow();
+}
+
+function addMarkerRow() {
+  const table = document.getElementById('fboard');
+  const markers = [3, 5, 7, 9, 12];
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td></td><td></td>';
+  for (let f = 1; f <= FRETS; f++) {
+    tr.innerHTML += `<td>${markers.includes(f) ? '•' : ''}</td>`;
+  }
+  table.appendChild(tr);
+}
+
+function applyHighlight() {
+  document.querySelectorAll('.note-dot').forEach(d => d.classList.remove('highlighted'));
+  const scale = document.getElementById('scaleSelect').value;
+  const root  = document.getElementById('rootSelect').value;
+  const scaleNotes = scale ? SCALES[scale] : null;
+
+  document.querySelectorAll('.note-dot').forEach(d => {
+    const n = d.dataset.note;
+    let hit = false;
+    if (scaleNotes && scaleNotes.includes(n)) hit = true;
+    if (root && n === root) hit = true;
+    if (hit) d.classList.add('highlighted');
+  });
+}
+
+function handleClick(el, note) {
+  document.querySelectorAll('.note-dot').forEach(d => {
+    if (d.dataset.note === note) d.classList.toggle('highlighted');
+  });
+}
+
+buildBoard();
+</script>
+
+<style>
+.note-dot { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0; font-size:11px; cursor:pointer; }
+.note-nat  { background:#B5D4F4; color:#0C447C; }
+.note-sharp{ background:#F5C4B3; color:#712B13; }
+.note-open { background:#C0DD97; color:#27500A; }
+.note-dot.highlighted { outline: 2px solid #000; transform: scale(1.2); }
+
+.quote-block{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4rem;
+    padding: 2rem;
+    flex-wrap: wrap; /* makes it responsive */
+}
+
+.product-left{
+    flex: 2;
+    min-width: 500px;
+}
+
+.product-right{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.guitar-img{
+    width: 500px;
+    border: 12px solid #6f472c;
+    padding: 10px;
+    background-color: #f5e6d3;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+.back1-btn{
+    display: inline-block;
+    padding: 12px 20px;
+    background: #8b5e3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-family: 'DM Serif Display', serif;
+}
+
+.back-btn:hover{
+    background: #6f472c;
+}
+
+.h1{
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+</style>
+
+</section>
+
+</body>
+
+
